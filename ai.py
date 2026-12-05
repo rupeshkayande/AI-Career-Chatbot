@@ -9,6 +9,12 @@ OLLAMA_URL = os.environ.get(
 
 MODEL_NAME = os.environ.get("MODEL_NAME", "qwen2.5:3b")
 
+OLLAMA_API_KEY = os.environ.get("OLLAMA_API_KEY")
+
+HEADERS = {}
+
+if OLLAMA_API_KEY:
+    HEADERS["Authorization"] = f"Bearer {OLLAMA_API_KEY}"
 
 def analyze_resume(resume_text, user_goal):
 
@@ -45,6 +51,7 @@ def analyze_resume(resume_text, user_goal):
     try:
         response = requests.post(
             OLLAMA_URL,
+            headers=HEADERS,
             json={
                 "model": MODEL_NAME,
                 "messages": [
