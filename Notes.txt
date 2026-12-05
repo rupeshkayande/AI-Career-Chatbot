@@ -1,0 +1,22 @@
+#Tidb- Password-- B8Yjm8fBgDho5R4l
+
+#PATH - mysql+mysqldb://2qG154bfhMaSyeb.root:QpsvlgM22S1U6inT@gateway01.ap-northeast-1.prod.aws.tidbcloud.com:4000/sys?ssl_mode=VERIFY_IDENTITY&ssl_ca=<CA_PATH>
+
+
+cmd - ollama run qwen2.5:3b-----to run ollama
+        
+        # Check if the user exists
+        existing_user = db.query(models.User).filter_by(email=email).first()
+        if not existing_user:
+            return "User not found. Please sign up."
+
+        # Verify the password
+        if existing_user.password != password:
+            return "Incorrect password."
+
+        # Log the user in
+        session["user"] = existing_user.id
+        return redirect("/dashboard")
+        db.close()
+
+        return redirect("/login")

@@ -1,0 +1,620 @@
+
+/* =====================================
+   AI CAREER PROJECT - MAIN STYLESHEET
+===================================== */
+
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f4f7fc;
+    color: #1e293b;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* =====================================
+   NAVIGATION BAR
+===================================== */
+
+header {
+    background: #ffffff;
+    padding: 18px 0;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 35px;
+}
+
+nav a {
+    color: #475569;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #2563eb;
+}
+
+/* Logout link */
+nav a:last-child {
+    background: #eff6ff;
+    color: #2563eb;
+    padding: 9px 18px;
+    border-radius: 8px;
+}
+
+nav a:last-child:hover {
+    background: #2563eb;
+    color: white;
+}
+
+/* =====================================
+   MAIN CONTENT
+===================================== */
+
+main {
+    flex: 1;
+    padding-top: 45px;
+    padding-bottom: 50px;
+}
+
+h1, h2, h3, h4 {
+    color: #172554;
+    margin-bottom: 15px;
+}
+
+h2 {
+    font-size: 28px;
+    font-weight: 800;
+}
+
+h3 {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* =====================================
+   LOGIN AND SIGNUP
+===================================== */
+
+.auth-container {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.auth-card {
+    background: white;
+    width: 100%;
+    max-width: 430px;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(15, 23, 42, 0.08);
+}
+
+.auth-card h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.sub-text {
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+.auth-links {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.auth-links a,
+.switch-auth a {
+    color: #2563eb;
+    font-weight: 600;
+}
+
+.auth-links a:hover,
+.switch-auth a:hover {
+    text-decoration: underline;
+}
+
+.switch-auth {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* =====================================
+   DASHBOARD
+===================================== */
+
+.dashboard-container {
+    max-width: 950px;
+    margin: auto;
+}
+
+.dashboard-container > h2 {
+    margin-bottom: 30px;
+}
+
+/* Common Cards */
+.card {
+    background: #ffffff;
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px rgba(15, 23, 42, 0.05);
+    border: 1px solid #e8eef7;
+}
+
+.card h3 {
+    margin-bottom: 22px;
+}
+
+/* =====================================
+   FORMS AND INPUTS
+===================================== */
+
+form {
+    width: 100%;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #334155;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #dbe3ef;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #1e293b;
+    background: #ffffff;
+    margin-bottom: 20px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+input[type="file"] {
+    background: #f8faff;
+    padding: 12px;
+    cursor: pointer;
+}
+
+input[type="file"]::file-selector-button {
+    background: #e0edff;
+    border: none;
+    color: #2563eb;
+    padding: 9px 14px;
+    border-radius: 6px;
+    margin-right: 12px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.2);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* =====================================
+   RESUME ANALYSIS RESULTS
+===================================== */
+
+.card ul {
+    list-style: none;
+    margin: 10px 0 25px;
+}
+
+.card ul li {
+    background: #f8faff;
+    border: 1px solid #e5edf8;
+    padding: 12px 16px;
+    margin-bottom: 9px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #334155;
+}
+
+.card ul li::before {
+    content: "✓";
+    color: #2563eb;
+    font-weight: 800;
+    margin-right: 10px;
+}
+
+.card h4 {
+    margin-top: 20px;
+    color: #2563eb;
+    font-size: 16px;
+}
+
+/* Error Messages */
+.error,
+p[style*="color: red"] {
+    background: #fef2f2;
+    color: #dc2626 !important;
+    border: 1px solid #fecaca;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+/* =====================================
+   HISTORY PAGE
+===================================== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+th {
+    background: #eff6ff;
+    color: #1e40af;
+    text-align: left;
+    padding: 15px;
+    font-size: 14px;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid #e8eef7;
+    font-size: 14px;
+}
+
+tr:hover td {
+    background: #f8faff;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+    background: #ffffff;
+    border-top: 1px solid #e8eef7;
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+    font-size: 13px;
+    margin-top: auto;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 768px) {
+
+    .container {
+        width: 92%;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 18px;
+        flex-wrap: wrap;
+    }
+
+    main {
+        padding-top: 25px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .auth-card {
+        padding: 25px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 400px) {
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+}
+
+
+
+/* =====================================
+   MODERN HEADER AND BRANDING
+===================================== */
+
+header {
+    background: #ffffff;
+    padding: 16px 0;
+    box-shadow: 0 3px 18px rgba(15, 23, 42, 0.07);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* Brand */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #172554;
+    font-size: 21px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.brand strong {
+    color: #2563eb;
+}
+
+.brand-logo {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    border-radius: 12px;
+    padding: 9px;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.brand-logo svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* Navigation */
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+nav a {
+    color: #475569;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+nav a:hover {
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+/* Logout */
+
+nav a.logout-btn {
+    background: #2563eb;
+    color: #ffffff;
+    padding: 10px 19px;
+}
+
+nav a.logout-btn:hover {
+    background: #1d4ed8;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* Responsive Header */
+
+@media (max-width: 600px) {
+
+    .header-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .brand {
+        font-size: 19px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 5px;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        font-size: 13px;
+        padding: 8px 11px;
+    }
+}
+
+
+
+/* PASSWORD VALIDATION */
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 65px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 10px;
+    top: 8px;
+    padding: 5px 8px;
+    background: transparent;
+    color: #2563eb;
+    font-size: 12px;
+}
+
+.password-toggle:hover {
+    background: #eff6ff;
+    transform: none;
+    box-shadow: none;
+}
+
+.password-rules {
+    background: #f8faff;
+    border: 1px solid #e5edf8;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 18px;
+}
+
+.rules-heading {
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.password-rules p {
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.password-rules .invalid {
+    color: #dc2626;
+}
+
+.password-rules .valid {
+    color: #16a34a;
+}
+
+.strength-container {
+    margin-bottom: 20px;
+}
+
+.strength-bar {
+    height: 7px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#strengthBar {
+    height: 100%;
+    width: 0%;
+    background: #16a34a;
+    transition: width 0.3s ease;
+}
+
+#strengthText {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 7px;
+}
+
+#signupButton {
+    width: 100%;
+}
+
+#signupButton:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}

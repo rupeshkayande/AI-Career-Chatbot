@@ -1,0 +1,109 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <h2>Welcome, {{ user }}</h2>
+
+    <div class="card">
+
+        <h3>Resume Analyser</h3>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            
+
+            <textarea
+                name="resume"
+                placeholder="Paste your resume here (Optional if uploading a file)"
+                rows="10"
+            ></textarea>
+
+            <p>Or upload your resume:</p>
+
+            <input
+                type="file"
+                name="file"
+                accept=".pdf,.docx"
+            >
+
+            <br><br>
+
+            <label>Target Job Role</label>
+
+            <input
+                type="text"
+                name="role"
+                placeholder="Enter the role you are applying for"
+                required
+            >
+
+            <br><br>
+
+            <button type="submit">Analyze Resume</button>
+
+        </form>
+
+    </div>
+
+
+    {% if result %}
+
+    <div class="card">
+
+        {% if result.error %}
+
+            <p style="color: red;">
+                Error: {{ result.error }}
+            </p>
+
+        {% else %}
+
+            <h3>Resume Analysis Results</h3>
+
+            <h4>Skills</h4>
+
+            <ul>
+                {% for skill in result.get("skills", []) %}
+                    <li>{{ skill }}</li>
+                {% endfor %}
+            </ul>
+
+
+            <h4>Missing Skills</h4>
+
+            <ul>
+                {% for skill in result.get("missing_skills", []) %}
+                    <li>{{ skill }}</li>
+                {% endfor %}
+            </ul>
+
+
+            <h4>Career Roadmap</h4>
+
+            <ul>
+                {% for skill in result.get("roadmap", []) %}
+                    <li>{{ skill }}</li>
+                {% endfor %}
+            </ul>
+
+
+            <h4>Interview Questions</h4>
+
+            <ul>
+                {% for question in result.get("interview_questions", []) %}
+                    <li>{{ question }}</li>
+                {% endfor %}
+            </ul>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

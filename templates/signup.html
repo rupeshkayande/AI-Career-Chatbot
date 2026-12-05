@@ -1,0 +1,236 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <h2>Create Account</h2>
+
+        <p class="sub-text">
+            Start your AI Career Journey today!
+        </p>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST" id="signupForm">
+
+            <label>Full Name</label>
+
+              <input
+                type="text"
+                name="name"
+                placeholder="Enter Your Full Name"
+                required
+>
+
+            <label>Email Address</label>
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter Your Email"
+                required
+            >
+
+            <label>Password</label>
+
+            <div class="password-wrapper">
+
+                <input
+                    type="password"
+                    name="password"
+                    id="password"
+                    placeholder="Create a Password"
+                    required
+                >
+
+                <button type="button"
+                        id="togglePassword"
+                        class="password-toggle">
+                    Show
+                </button>
+
+            </div>
+
+            <!-- Password Requirements -->
+
+            <div class="password-rules">
+
+                <p class="rules-heading">
+                    Your password must contain:
+                </p>
+
+                <p id="length" class="invalid">
+                    ✗ At least 6 characters
+                </p>
+
+                <p id="uppercase" class="invalid">
+                    ✗ One uppercase letter (A-Z)
+                </p>
+
+                <p id="lowercase" class="invalid">
+                    ✗ One lowercase letter (a-z)
+                </p>
+
+                <p id="number" class="invalid">
+                    ✗ One number (0-9)
+                </p>
+
+                <p id="special" class="invalid">
+                    ✗ One special character (@, #, !)
+                </p>
+
+            </div>
+
+            <!-- Password Strength -->
+
+            <div class="strength-container">
+
+                <div class="strength-bar">
+                    <div id="strengthBar"></div>
+                </div>
+
+                <p id="strengthText">
+                    Password strength
+                </p>
+
+            </div>
+
+            <button type="submit" id="signupButton" disabled>
+                Sign Up
+            </button>
+
+        </form>
+
+        <p class="switch-auth">
+            Already have an account?
+            <a href="/login">Log In</a>
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+
+const password = document.getElementById("password");
+
+const signupButton = document.getElementById("signupButton");
+
+const strengthBar = document.getElementById("strengthBar");
+
+const strengthText = document.getElementById("strengthText");
+
+const togglePassword = document.getElementById("togglePassword");
+
+const rules = {
+
+    length: value => value.length >= 6,
+
+    uppercase: value => /[A-Z]/.test(value),
+
+    lowercase: value => /[a-z]/.test(value),
+
+    number: value => /[0-9]/.test(value),
+
+    special: value => /[^A-Za-z0-9]/.test(value)
+
+};
+
+const ruleLabels = {
+
+    length: "At least 6 characters",
+
+    uppercase: "One uppercase letter (A-Z)",
+
+    lowercase: "One lowercase letter (a-z)",
+
+    number: "One number (0-9)",
+
+    special: "One special character (@, #, !)"
+
+};
+
+password.addEventListener("input", function () {
+
+    const value = password.value;
+
+    let passed = 0;
+
+    for (const rule in rules) {
+
+        const valid = rules[rule](value);
+
+        const element = document.getElementById(rule);
+
+        if (valid) {
+
+            element.className = "valid";
+
+            element.textContent = "✓ " + ruleLabels[rule];
+
+            passed++;
+
+        } else {
+
+            element.className = "invalid";
+
+            element.textContent = "✗ " + ruleLabels[rule];
+
+        }
+
+    }
+
+    // Update strength bar
+
+    strengthBar.style.width = (passed * 20) + "%";
+
+    if (passed <= 2) {
+
+        strengthText.textContent = "Weak password";
+
+    } else if (passed <= 4) {
+
+        strengthText.textContent = "Almost there";
+
+    } else {
+
+        strengthText.textContent = "Strong password ✓";
+
+    }
+
+    // Enable button only when all rules pass
+
+    signupButton.disabled = passed !== 5;
+
+});
+
+
+// Show / Hide Password
+
+togglePassword.addEventListener("click", function () {
+
+    if (password.type === "password") {
+
+        password.type = "text";
+
+        togglePassword.textContent = "Hide";
+
+    } else {
+
+        password.type = "password";
+
+        togglePassword.textContent = "Show";
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,57 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Your History</h2>
+
+{% if reports %}
+
+    {% for r in reports %}
+
+    <div class="card">
+
+        <h3>Resume Preview</h3>
+        <p>{{ r.resume[:150] }}...</p>
+
+        <hr>
+
+        <h3>Skills</h3>
+        <ul>
+            {% for skill in r.result.get("skills", []) %}
+                <li>{{ skill }}</li>
+            {% endfor %}
+        </ul>
+
+        <h3>Missing Skills</h3>
+        <ul>
+            {% for skill in r.result.get("missing_skills", []) %}
+                <li>{{ skill }}</li>
+            {% endfor %}
+        </ul>
+
+        <h3>Roadmap</h3>
+        <ul>
+            {% for item in r.result.get("roadmap", []) %}
+                <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+
+        <h3>Interview Questions</h3>
+        <ul>
+            {% for question in r.result.get("interview_questions", []) %}
+                <li>{{ question }}</li>
+            {% endfor %}
+        </ul>
+
+    </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <p>No resume analysis history found.</p>
+
+{% endif %}
+
+{% endblock %}
